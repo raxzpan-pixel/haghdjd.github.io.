@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Intruksi Keamanan - AKSES DITOLAK</title>
+    <style>
+        /* CSS untuk tampilan hacker */
+        body {
+            background-color: #000;
+            color: #00FF00; /* Hijau terang khas hacker */
+            font-family: 'Consolas', 'Monospace', monospace;
+            font-size: 14px;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden; /* Sembunyikan scrollbar */
+        }
+        
+        /* Gaya untuk teks header */
+        .header {
+            color: #FF0000; /* Merah untuk tanda bahaya */
+            text-shadow: 0 0 5px #FF0000;
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        /* Gaya utama konsol/terminal */
+        .terminal {
+            white-space: pre-wrap; /* Memastikan teks pindah baris */
+            line-height: 1.2;
+            height: 80vh; /* Tinggi yang cukup */
+            overflow-y: scroll;
+            border: 1px solid #00AA00;
+            padding: 10px;
+        }
+
+        /* Animasi kursor berkedip */
+        .cursor {
+            display: inline-block;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { visibility: hidden; }
+            50% { visibility: visible; }
+        }
+
+        /* Efek Glitch/Error kecil untuk membuat tampilan lebih dramatis */
+        .error-line {
+            color: #FFFF00;
+            text-shadow: 0 0 3px #FFFF00;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        !!! AKSES KEAMANAN DITOLAK: INTRUSI TERDETEKSI !!!
+    </div>
+
+    <div id="terminal" class="terminal">
+        Menghubungkan ke server...
+    </div>
+    
+    <div id="input-line">
+        $ ROOT_ACCESS >> <span id="command-input"></span><span class="cursor">_</span>
+    </div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        const commandInput = document.getElementById('command-input');
+        
+        // Daftar baris output yang terlihat "meretas"
+        const outputLines = [
+            "Memulai koneksi terenkripsi ke 192.168.1.1...",
+            "Status: Koneksi aman. Mengambil kunci sesi RSA-2048...",
+            "Sesi terenkripsi dibuka. Mencari celah kernel 4.4.0-1014...",
+            "ERROR: Gagal otentikasi. Mengulangi brute-force: user: 'admin', pass: [********]",
+            "SUCCESS: Password ditemukan! Memasuki mode root.",
+            "<span class='error-line'>[!!! KESALAHAN KRITIS: FIREWALL UTAMA MENDETEKSI AKSES !!!]</span>",
+            "Mencoba injeksi buffer overflow pada port 22/SSH...",
+            "Menghitung hash SHA-256 target...",
+            "Status: 85% selesai. Memuat payload 'prank.exe'...",
+            "MEMPERINGATKAN: IP Anda telah dicatat oleh sistem keamanan.",
+            "Visualisasi Data: [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 99% - Hampir Selesai.",
+            "...",
+            "..."
+        ];
+
+        let lineIndex = 0;
+        let charIndex = 0;
+        let typingSpeed = 30; // Kecepatan ketikan (milidetik per karakter)
+        let commandShown = false;
+
+        function typeWriter() {
+            if (lineIndex < outputLines.length) {
+                const currentLine = outputLines[lineIndex];
+
+                if (charIndex < currentLine.length) {
+                    // Tambahkan karakter berikutnya
+                    terminal.innerHTML += currentLine.charAt(charIndex);
+                    charIndex++;
+                    
+                    // Gulir terminal ke bawah secara otomatis
+                    terminal.scrollTop = terminal.scrollHeight;
+                    
+                    setTimeout(typeWriter, typingSpeed);
+                } else {
+                    // Selesai mengetik satu baris, tambahkan baris baru
+                    terminal.innerHTML += '<br>';
+                    lineIndex++;
+                    charIndex = 0;
+                    
+                    // Jeda lebih lama antar baris
+                    setTimeout(typeWriter, 500 + Math.random() * 1000); 
+                }
+            } else if (!commandShown) {
+                // Setelah semua output selesai, tampilkan pesan prank
+                terminal.innerHTML += '<br><span style="color: yellow; font-size: 20px;">[PESAN] HACK GAGAL. ALAMAT IP ANDA ADALAH: 127.0.0.1 (ANDA TELAH DI-PRANK!)</span><br>';
+                commandInput.innerHTML = 'exit';
+                commandShown = true;
+                terminal.scrollTop = terminal.scrollHeight;
+            }
+        }
+
+        // Mulai simulasi
+        typeWriter();
+    </script>
+
+</body>
+</html>
